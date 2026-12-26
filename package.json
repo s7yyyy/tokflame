@@ -1,0 +1,78 @@
+{
+  "name": "tokflame",
+  "version": "0.1.0",
+  "description": "Chrome DevTools-style local token flamegraph & prompt-cache autopsy profiler for AI coding agents (Claude Code, cc-haha, Codex CLI, Gemini CLI, OpenCode, Cursor, Antigravity). Zero runtime deps, 100% offline.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s7yyyy/tokflame.git"
+  },
+  "homepage": "https://github.com/s7yyyy/tokflame#readme",
+  "bugs": {
+    "url": "https://github.com/s7yyyy/tokflame/issues"
+  },
+  "bin": {
+    "tokflame": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude-code",
+    "cc-haha",
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "cursor",
+    "antigravity",
+    "ai-agent",
+    "flamegraph",
+    "token-profiler",
+    "prompt-cache",
+    "llm-cost",
+    "mcp",
+    "devtools",
+    "profiler"
+  ],
+  "scripts": {
+    "dev:web": "node ./node_modules/vite/bin/vite.js",
+    "build:cli": "node ./node_modules/tsup/dist/cli-default.js",
+    "build:web": "node ./node_modules/vite/bin/vite.js build",
+    "build": "npm run build:cli && npm run build:web",
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "node ./node_modules/vitest/vitest.mjs",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "demo": "npm run build && node dist/cli.js --demo"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0",
+    "vitest": "^3.1.0"
+  }
+}
