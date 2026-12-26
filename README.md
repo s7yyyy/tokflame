@@ -1,6 +1,6 @@
 # 🔥 tokflame
 
-[![npm version](https://img.shields.io/npm/v/tokflame.svg?color=f97316)](https://www.npmjs.com/package/tokflame)
+[![Release](https://img.shields.io/github/v/release/s7yyyy/tokflame?color=f97316)](https://github.com/s7yyyy/tokflame/releases/latest)
 [![CI](https://github.com/s7yyyy/tokflame/actions/workflows/ci.yml/badge.svg)](https://github.com/s7yyyy/tokflame/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-10b981)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6.svg)](LICENSE)
@@ -37,22 +37,24 @@
 
 ## Quick Start
 
-```bash
-# Auto-discover local Claude Code & Codex CLI logs and open the interactive flamegraph
-npx tokflame
+Run directly with zero cloning and zero runtime dependencies (~255 KB prebuilt tarball):
 
-# Try it immediately with the built-in multi-agent demo dataset
-npx tokflame --demo
+```bash
+# Auto-discover local logs across all 7 supported agents and open the interactive flamegraph
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz
+
+# Try immediately with the built-in multi-agent demo dataset
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --demo
 
 # Fast ANSI autopsy summary right in your terminal (no browser)
-npx tokflame --summary
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --summary
 
-# Analyze a specific .jsonl session file or folder
-npx tokflame --file ~/.claude/projects/-my-repo/session.jsonl
-
-# Output structured JSON for CI or scripts
-npx tokflame --json
+# Or install globally once so you can just run `tokflame`
+npm i -g https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz
+tokflame --demo
 ```
+
+*(You can also run directly from GitHub source via `npx -y github:s7yyyy/tokflame --demo`.)*
 
 ---
 

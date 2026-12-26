@@ -54,11 +54,11 @@ Show HN: Tokflame – Local token flamegraph and prompt-cache autopsy for coding
 ```text
 Hi HN! I built tokflame because billing meters like `ccusage` told me *how much* my Claude Code / Codex sessions cost, but never answered *which turn* caused the spike or *why* my prompt cache suddenly collapsed.
 
-You can run it zero-config on your local logs (or with built-in sample traces via `--demo`):
+You can run it zero-config on your local logs (or with built-in sample traces via `--demo`) straight from the 255 KB prebuilt release tarball—no clone needed:
 
-    npx tokflame
-    npx tokflame --demo
-    npx tokflame --summary
+    npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz
+    npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --demo
+    npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --summary
 
 A few engineering decisions I cared about:
 
@@ -90,7 +90,7 @@ tokflame shows WHERE it burned & WHY your prompt cache broke.
 Local token flamegraph for Claude Code, Codex, Gemini CLI, Cursor & OpenCode.
 0 deps · 100% offline.
 
-Try: npx tokflame --demo
+Try: npx -y github:s7yyyy/tokflame --demo
 https://github.com/s7yyyy/tokflame
 ```
 
@@ -149,10 +149,10 @@ So I built **tokflame** — an open-source, 100% local flamegraph profiler that 
 
 Zero runtime dependencies, zero uploads, MIT licensed.
 
-Quick try:
+Quick try (zero clone, 255 KB prebuilt tarball):
 ```bash
-npx tokflame          # auto-scans local logs
-npx tokflame --demo   # try with built-in multi-agent traces
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz        # auto-scans local logs
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --demo # built-in demo traces
 ```
 
 Repo: https://github.com/s7yyyy/tokflame
@@ -172,11 +172,11 @@ Curious what the weirdest token leak you've found in your own sessions is!
 
 于是写了个纯本地的开源诊断工具 **tokflame**（TypeScript，**0 运行时依赖**，打包仅 255 KB，服务只绑定 `127.0.0.1`，绝不上传任何日志）：
 
-一行命令即可体验：
+一行命令即可零克隆秒开体验（直接拉取 GitHub Release 255 KB 预构建包，0 运行时依赖）：
 ```bash
-npx tokflame           # 自动扫描本机 7 款主流 AI 编程工具日志
-npx tokflame --demo    # 没日志也能用内置数据集体验
-npx tokflame --summary # 纯终端彩色尸检报告
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz           # 自动扫描本机 7 款主流 AI 编程工具日志
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --demo    # 没日志也能用内置数据集体验
+npx -y https://github.com/s7yyyy/tokflame/releases/latest/download/tokflame.tgz --summary # 纯终端彩色尸检报告
 ```
 
 核心和传统账单工具的区别：

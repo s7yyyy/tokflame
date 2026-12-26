@@ -53,6 +53,7 @@
     "test": "node ./node_modules/vitest/vitest.mjs run",
     "test:watch": "node ./node_modules/vitest/vitest.mjs",
     "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "prepare": "node -e \"const fs=require('fs'),cp=require('child_process'); if (!fs.existsSync('dist/cli.js') && fs.existsSync('node_modules/tsup')) cp.execSync('npm run build',{stdio:'inherit'})\"",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "demo": "npm run build && node dist/cli.js --demo"
   },
