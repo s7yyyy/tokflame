@@ -53,19 +53,33 @@ function cleanPreview(content: unknown, maxLen = 88): string | undefined {
   return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen - 3)}...` : cleaned;
 }
 
+function unquote(val: unknown): string | undefined {
+  if (typeof val !== "string") return undefined;
+  let s = val.trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    try {
+      const parsed = JSON.parse(s);
+      if (typeof parsed === "string") s = parsed.trim();
+    } catch {
+      s = s.slice(1, -1).trim();
+    }
+  }
+  return s || undefined;
+}
+
 function extractTarget(args: Record<string, unknown> | undefined): string | undefined {
   if (!args) return undefined;
   const cand =
-    args.Path ??
-    args.path ??
-    args.file_path ??
-    args.CommandLine ??
-    args.command ??
-    args.query ??
-    args.ToolName ??
-    args.Role ??
-    args.focus;
-  if (typeof cand === "string" && cand.trim()) {
+    unquote(args.Path) ??
+    unquote(args.path) ??
+    unquote(args.file_path) ??
+    unquote(args.CommandLine) ??
+    unquote(args.command) ??
+    unquote(args.query) ??
+    unquote(args.ToolName) ??
+    unquote(args.Role) ??
+    unquote(args.focus);
+  if (cand) {
     const compact = cand.replace(/\s+/g, " ").trim();
     return compact.length > 90 ? `${compact.slice(0, 87)}...` : compact;
   }
@@ -73,8 +87,9 @@ function extractTarget(args: Record<string, unknown> | undefined): string | unde
 }
 
 function extractMcpServer(name: string, args: Record<string, unknown> | undefined): string | undefined {
-  if (name === "call_mcp_tool" && typeof args?.ServerName === "string") {
-    return args.ServerName;
+  if (name === "call_mcp_tool") {
+    const srv = unquote(args?.ServerName);
+    if (srv) return srv;
   }
   const m = /^mcp__([^_]+(?:_[^_]+)*)__(.+)$/.exec(name);
   return m?.[1];
@@ -192,15 +207,10 @@ export class AntigravityAdapter implements LogAdapter {
 
       const tools: ToolInvocation[] = rawCalls.map((tc, idx) => {
         const name = tc.name ?? "tool";
-        const displayName =
-          name === "call_mcp_tool" && typeof tc.args?.ToolName === "string"
-            ? `${tc.args.ToolName}`
-            : name;
+        const unwrappedMcpTool = name === "call_mcp_tool" ? unquote(tc.args?.ToolName) : undefined;
+        const displayName = unwrappedMcpTool ?? name;
         const resultRec = followingResults[idx];
-        const rawOutBytes = resultRec ? byteLen(resultRec.content) : 0;
-        // If compact transcript truncated a huge tool payload, reflect at least 24KB
-        const outputBytes =
-          resultRec?.truncated_fields && rawOutBytes < 24_000 ? 24_000 : rawOutBytes;
+        const outputBytes = resultRec ? byteLen(resultRec.content) : 0;
         const resultStr =
           typeof resultRec?.content === "string" ? resultRec.content : "";
         const isError =

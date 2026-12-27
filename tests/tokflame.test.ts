@@ -367,7 +367,7 @@ describe("AntigravityAdapter", () => {
         tool_calls: [
           {
             name: "call_mcp_tool",
-            args: { ServerName: "agy-gemini-app_mcp", ToolName: "gemini_search" },
+            args: { ServerName: '"agy-gemini-app_mcp"', ToolName: '"gemini_search"' },
           },
         ],
       }),
@@ -395,7 +395,7 @@ describe("AntigravityAdapter", () => {
     expect(parsed!.turns[0]!.usage.cacheReadTokens).toBe(17463);
     expect(parsed!.turns[0]!.tools[0]!.name).toBe("gemini_search");
     expect(parsed!.turns[0]!.tools[0]!.mcpServer).toBe("agy-gemini-app_mcp");
-    expect(parsed!.turns[0]!.tools[0]!.outputBytes).toBe(24_000);
+    expect(parsed!.turns[0]!.tools[0]!.outputBytes).toBe(21);
 
     const direct = new AntigravityAdapter();
     expect(direct.id).toBe("antigravity");
